@@ -81,6 +81,12 @@
             home-manager.useUserPackages = true;
             home-manager.backupFileExtension = "hm-bak";
             home-manager.users.emil = import ./home/common.nix;
+            home-manager.users.adam = { lib, ... }: {
+              imports = [ ./home/common.nix ];
+              # don't commit as emil or maintain emil's repos
+              programs.git.settings.user = lib.mkForce { };
+              programs.git.maintenance.enable = lib.mkForce false;
+            };
           }
         ];
       };
