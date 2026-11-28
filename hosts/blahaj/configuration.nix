@@ -17,6 +17,18 @@ in
 
   networking.hostName = "blahaj"; # Define your hostname.
   networking.networkmanager.enable = true;
+  # Wake-on-LAN. Not networking.interfaces.*.wakeOnLan: its link file matches
+  # OriginalName=enp5s0, but at boot the kernel name is eth0, so it never applies.
+  # Match on MAC instead and keep the default naming policies from 99-default.link.
+  systemd.network.links."40-enp5s0-wol" = {
+    matchConfig.MACAddress = "a8:5e:45:e4:db:4a";
+    linkConfig = {
+      NamePolicy = "keep kernel database onboard slot path";
+      AlternativeNamesPolicy = "database onboard slot path mac";
+      MACAddressPolicy = "persistent";
+      WakeOnLan = "magic";
+    };
+  };
   networking.firewall.allowedTCPPorts = [ 3923 ];
 
   # TODO this might be rly wrong
