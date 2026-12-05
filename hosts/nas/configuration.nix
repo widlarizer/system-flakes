@@ -6,6 +6,7 @@
     ./hardware-configuration.nix
     ./disk-config.nix
     ./backup.nix
+    ./copyparty.nix
   ];
 
   nixpkgs.config.allowUnfree = true;
