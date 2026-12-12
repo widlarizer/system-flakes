@@ -11,6 +11,7 @@ in
     ./lights.nix
     ./backup.nix
     ./pihole.nix
+    ./sure.nix
   ];
 
   boot.loader.systemd-boot.enable = true;
