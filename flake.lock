@@ -62,18 +62,20 @@
     "mesa-xe2enc": {
       "flake": false,
       "locked": {
-        "lastModified": 1794517233,
-        "narHash": "sha256-1fk8l3rLWr1TQ+jPtDfAweT2nwsP7va9QOdwAPLjOdM=",
+        "host": "gitlab.freedesktop.org",
+        "lastModified": 1795262888,
+        "narHash": "sha256-0I8sDJ9vrcGyxe+2aBuFhDwU4fEpZBIDXBeFK4J6DyM=",
         "owner": "widlarizer",
         "repo": "mesa",
-        "rev": "98529590560d0a86a994e04a199a3bc903af7404",
-        "type": "github"
+        "rev": "5509d2419faefdfd549270db67d2a0fbcc6849ba",
+        "type": "gitlab"
       },
       "original": {
+        "host": "gitlab.freedesktop.org",
         "owner": "widlarizer",
-        "ref": "anv-xe2-encode-completions",
+        "ref": "anv-xe2-encode-v2",
         "repo": "mesa",
-        "type": "github"
+        "type": "gitlab"
       }
     },
     "nixos-vscode-server": {

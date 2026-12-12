@@ -11,7 +11,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     mesa-xe2enc = {
-      url = "github:widlarizer/mesa/anv-xe2-encode-completions";
+      url = "gitlab:widlarizer/mesa/anv-xe2-encode-v2?host=gitlab.freedesktop.org";
       flake = false;
     };
   };
