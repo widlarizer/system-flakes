@@ -48,11 +48,13 @@ in
         dbg=/sys/kernel/debug/ieee80211/$(cat /sys/class/net/$iface/phy80211/name)/rtw89
         [ -d "$dbg" ] || continue
 
-        if ! iw dev "$iface" station dump | grep -q '^Station'; then
+        stations=$(iw dev "$iface" station dump)
+        if ! grep -q '^Station' <<<"$stations"; then
           # HW_SCAN off blocks scans, so the headset could never be found again.
           grep -q '^Disabled DM: 0x0$' $dbg/disable_dm || echo 0 > $dbg/disable_dm
           continue
         fi
+        grep -Eq 'authorized:\s+yes' <<<"$stations" || continue
 
         grep -q 'at 0x0000c300=' $dbg/read_reg || echo 'c300 4' > $dbg/read_reg
         grep -q '=0x${edca}$' $dbg/read_reg && continue

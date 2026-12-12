@@ -10,12 +10,15 @@
 # key-mgmt wpa-psk, which the AP rejects. Whenever a NetworkManager profile
 # changes, switch that one back to sae; NetworkManager's next autoconnect
 # attempt then succeeds.
-{ pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   profile = "Steam Frame Wireless Adapter";
   nmcli = "${pkgs.networkmanager}/bin/nmcli";
 in
 {
+  systemd.user.services.nm-applet.serviceConfig.ExecStart =
+    lib.mkForce "${config.programs.nm-applet.package}/bin/nm-applet --indicator --no-agent";
+
   hardware.wirelessRegulatoryDatabase = true;
   boot.extraModprobeConfig = "options cfg80211 ieee80211_regdom=CZ";
 
