@@ -66,9 +66,9 @@ in
             unique_id = "dmx_lamp";
             state = "{{ is_state('input_boolean.dmx_lamp_on', 'on') }}";
             level = "{{ states('input_number.dmx_lamp_brightness') | int }}";
-            temperature = "{{ states('input_number.dmx_lamp_mireds') | int }}";
-            min_mireds = minMireds;
-            max_mireds = maxMireds;
+            temperature_kelvin = "{{ (1000000 / states('input_number.dmx_lamp_mireds') | int) | int }}";
+            min_kelvin = 1000000 / maxMireds;
+            max_kelvin = 1000000 / minMireds;
             turn_on = [
               {
                 action = "input_number.set_value";
@@ -101,7 +101,7 @@ in
               {
                 action = "input_number.set_value";
                 target.entity_id = "input_number.dmx_lamp_mireds";
-                data.value = "{{ color_temp }}";
+                data.value = "{{ (1000000 / color_temp_kelvin) | round }}";
               }
               {
                 "if" = "{{ brightness is defined }}";
